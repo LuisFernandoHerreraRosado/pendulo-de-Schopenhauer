@@ -1,0 +1,24 @@
+{
+  "name": "Péndulo de Schopenhauer",
+  "short_name": "Péndulo",
+  "description": "Una aplicación web interactiva que ilustra la oscilación de la vida entre el deseo y el tedio, ayudándote a gestionar tus metas y compras con memoria local.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

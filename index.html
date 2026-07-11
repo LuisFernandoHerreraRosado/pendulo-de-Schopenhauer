@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Péndulo de Schopenhauer</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#0a0a0c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Péndulo">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Iconos Lucide (via CDN para botones interactivos) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#060608] text-zinc-100 flex flex-col">
+
+    <!-- Header Principal -->
+    <header class="glass-header sticky top-0 z-50 px-6 py-4 flex items-center justify-between border-b border-zinc-900 shadow-lg">
+        <div class="flex items-center space-x-3">
+            <div class="h-10 w-10 rounded-lg bg-gradient-to-tr from-rose-600 to-amber-600 flex items-center justify-center shadow-md shadow-rose-900/20">
+                <i data-lucide="infinity" class="h-6 w-6 text-white"></i>
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold tracking-wider bg-gradient-to-r from-zinc-50 via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
+                    PÉNDULO DE SCHOPENHAUER
+                </h1>
+                <p class="text-xs text-zinc-500 font-light tracking-widest uppercase">El vaivén entre el deseo y el tedio</p>
+            </div>
+        </div>
+        <div class="text-xs text-zinc-500 hidden sm:block">
+            <span>"La vida oscila como un péndulo, de atrás hacia adelante, entre el dolor y el aburrimiento"</span>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <div class="flex-1 flex flex-col lg:flex-row w-full max-w-[1920px] mx-auto">
+        
+        <!-- Tablero de Columnas (75% aprox en pantallas grandes) -->
+        <main class="flex-1 p-4 lg:p-6 overflow-y-auto lg:h-[calc(100vh-73px)]">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 h-full items-start">
+                
+                <!-- COLUMNA 1: METAS ACTIVAS -->
+                <section class="glass-card rounded-xl p-4 flex flex-col max-h-[85vh] md:max-h-[calc(100vh-130px)]">
+                    <div class="sticky top-0 z-10 bg-[#121216]/95 backdrop-blur-md pb-3 border-b border-zinc-800 flex justify-between items-center mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span>
+                            <h2 class="text-sm font-semibold tracking-wider text-rose-400 uppercase">1. Metas Activas</h2>
+                        </div>
+                        <span id="meta-activa-count" class="text-xs bg-rose-500/10 text-rose-400 border border-rose-500/20 px-2 py-0.5 rounded-full font-mono">0</span>
+                    </div>
+                    
+                    <!-- Formulario Meta -->
+                    <form id="form-meta" class="mb-4 space-y-2">
+                        <div class="relative">
+                            <input type="text" id="input-meta" placeholder="Escribe un deseo o meta..." required
+                                class="w-full custom-input rounded-lg px-3 py-2 text-sm pr-10" />
+                            <button type="submit" class="absolute right-1 top-1 h-8 w-8 text-rose-400 hover:text-white flex items-center justify-center transition-colors">
+                                <i data-lucide="plus" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Lista Metas Activas -->
+                    <div id="list-metas-activas" class="flex-1 overflow-y-auto space-y-3 pr-1">
+                        <!-- Items dinámicos aquí -->
+                    </div>
+                </section>
+
+                <!-- COLUMNA 2: METAS COMPLETADAS -->
+                <section class="glass-card rounded-xl p-4 flex flex-col max-h-[85vh] md:max-h-[calc(100vh-130px)]">
+                    <div class="sticky top-0 z-10 bg-[#121216]/95 backdrop-blur-md pb-3 border-b border-zinc-800 flex justify-between items-center mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                            <h2 class="text-sm font-semibold tracking-wider text-emerald-400 uppercase">2. Metas Completadas</h2>
+                        </div>
+                        <span id="meta-completa-count" class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full font-mono">0</span>
+                    </div>
+
+                    <!-- Lista Metas Completadas -->
+                    <div id="list-metas-completadas" class="flex-1 overflow-y-auto space-y-3 pr-1">
+                        <!-- Items dinámicos aquí -->
+                    </div>
+                </section>
+
+                <!-- COLUMNA 3: COSAS POR COMPRAR -->
+                <section class="glass-card rounded-xl p-4 flex flex-col max-h-[85vh] md:max-h-[calc(100vh-130px)]">
+                    <div class="sticky top-0 z-10 bg-[#121216]/95 backdrop-blur-md pb-3 border-b border-zinc-800 flex justify-between items-center mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>
+                            <h2 class="text-sm font-semibold tracking-wider text-amber-400 uppercase">3. Cosas por Comprar</h2>
+                        </div>
+                        <span id="compra-pendiente-count" class="text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full font-mono">0</span>
+                    </div>
+
+                    <!-- Formulario Compras -->
+                    <form id="form-compra" class="mb-4 space-y-2">
+                        <input type="text" id="input-compra-nombre" placeholder="¿Qué necesitas comprar?" required
+                            class="w-full custom-input rounded-lg px-3 py-2 text-sm" />
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="relative">
+                                <span class="absolute left-2.5 top-2 text-xs text-zinc-500">$</span>
+                                <input type="number" id="input-compra-min" placeholder="Mínimo" min="0" step="any" required
+                                    class="w-full custom-input rounded-lg pl-6 pr-2 py-1.5 text-xs" />
+                            </div>
+                            <div class="relative">
+                                <span class="absolute left-2.5 top-2 text-xs text-zinc-500">$</span>
+                                <input type="number" id="input-compra-max" placeholder="Máximo" min="0" step="any" required
+                                    class="w-full custom-input rounded-lg pl-6 pr-2 py-1.5 text-xs" />
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-zinc-800 hover:bg-amber-600 text-zinc-200 hover:text-white text-xs font-semibold py-2 px-3 rounded-lg transition-all duration-200 flex items-center justify-center space-x-1 shadow-inner">
+                            <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+                            <span>Añadir a la lista</span>
+                        </button>
+                    </form>
+
+                    <!-- Lista Compras Pendientes -->
+                    <div id="list-compras-pendientes" class="flex-1 overflow-y-auto space-y-3 pr-1">
+                        <!-- Items dinámicos aquí -->
+                    </div>
+                </section>
+
+                <!-- COLUMNA 4: COSAS COMPRADAS -->
+                <section class="glass-card rounded-xl p-4 flex flex-col max-h-[85vh] md:max-h-[calc(100vh-130px)]">
+                    <div class="sticky top-0 z-10 bg-[#121216]/95 backdrop-blur-md pb-3 border-b border-zinc-800 flex justify-between items-center mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                            <h2 class="text-sm font-semibold tracking-wider text-emerald-400 uppercase">4. Comprado</h2>
+                        </div>
+                        <span id="compra-completa-count" class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full font-mono">0</span>
+                    </div>
+
+                    <!-- Lista Compras Completadas -->
+                    <div id="list-compras-completadas" class="flex-1 overflow-y-auto space-y-3 pr-1">
+                        <!-- Items dinámicos aquí -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Sidebar Fijo del Péndulo (25% aprox en pantallas grandes) -->
+        <aside class="w-full lg:w-96 border-t lg:border-t-0 lg:border-l border-zinc-900 bg-[#09090b]/85 backdrop-blur-md p-6 lg:h-[calc(100vh-73px)] lg:sticky lg:top-[73px] flex flex-col justify-between overflow-y-auto">
+            
+            <!-- Contenedor del Péndulo -->
+            <div class="flex flex-col items-center pt-2">
+                <h3 class="text-xs font-semibold tracking-widest text-zinc-400 uppercase mb-4">El Péndulo de la Existencia</h3>
+                
+                <div class="pendulum-container">
+                    <div class="pendulum-pivot"></div>
+                    <div class="pendulum-arm" id="pendulum-arm">
+                        <div class="pendulum-weight"></div>
+                    </div>
+                    <div class="phase-indicator phase-left" id="ind-deseo">Deseo</div>
+                    <div class="phase-indicator phase-right" id="ind-tedio">Tedio</div>
+                </div>
+            </div>
+
+            <!-- Texto de Schopenhauer Fijo -->
+            <div class="glass-card bg-zinc-950/40 rounded-xl p-5 border border-zinc-900 space-y-4 my-6">
+                <div class="flex items-center space-x-2 border-b border-zinc-900 pb-2">
+                    <i data-lucide="scroll" class="h-4 w-4 text-rose-500"></i>
+                    <h4 class="text-xs font-bold tracking-wider text-zinc-200 uppercase">La Condición Humana</h4>
+                </div>
+                
+                <ul class="text-xs space-y-3 text-zinc-300 font-light leading-relaxed">
+                    <li class="flex items-start space-x-2">
+                        <span class="text-rose-500 mt-0.5 font-bold">•</span>
+                        <span>Nace un deseo o una meta.</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-rose-400 mt-0.5 font-bold">•</span>
+                        <span>La falta de eso genera insatisfacción o sufrimiento.</span>
+                    </li>
+                    <li class="flex items-start space-x-2 pl-3 border-l border-zinc-800">
+                        <span class="text-zinc-500 italic">Trabajas para conseguirlo.</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-emerald-500 mt-0.5 font-bold">•</span>
+                        <span>Al alcanzarlo, sientes satisfacción, pero solo por un tiempo.</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-amber-500 mt-0.5 font-bold">•</span>
+                        <span>La satisfacción desaparece y aparece el tedio o aburrimiento.</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-rose-500 mt-0.5 font-bold">•</span>
+                        <span>Surge un nuevo deseo o una nueva meta.</span>
+                    </li>
+                </ul>
+
+                <div class="pt-3 border-t border-zinc-900 text-[11px] text-zinc-400 leading-relaxed font-light">
+                    <p>
+                        El ciclo comienza de nuevo. Este ciclo es parte de la condición humana y se repite a lo largo de toda la vida.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Resumen Filosófico Interactivo -->
+            <div class="text-center text-[10px] text-zinc-600 font-mono tracking-wider pt-2 border-t border-zinc-900">
+                DIALÉCTICA DEL SUFRIMIENTO
+            </div>
+            
+        </aside>
+    </div>
+
+    <!-- Script del Programa -->
+    <script src="app.js"></script>
+    <script>
+        // Inicializar Iconos de Lucide
+        lucide.createIcons();
+
+        // Registro de Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('[PWA] Service Worker registrado con éxito:', reg.scope))
+                    .catch(err => console.error('[PWA] Error al registrar el Service Worker:', err));
+            });
+        }
+    </script>
+</body>
+</html>

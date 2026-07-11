@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg-base: #0a0a0c;
+    --bg-card: rgba(18, 18, 22, 0.65);
+    --bg-header: rgba(10, 10, 12, 0.85);
+    --border-glass: rgba(255, 255, 255, 0.07);
+    --border-glass-hover: rgba(255, 255, 255, 0.15);
+    
+    /* Colores Temáticos Filosofía */
+    --color-desire: #f43f5e; /* Rose 500 - El Deseo (Sufrimiento/Insatisfacción) */
+    --color-tedium: #f59e0b;  /* Amber 500 - El Tedio (Aburrimiento) */
+    --color-satisfaction: #10b981; /* Emerald 500 - La Meta Alcanzada */
+    --color-muted: #71717a;   /* Zinc 400 */
+    --text-main: #f4f4f5;     /* Zinc 100 */
+    --text-dim: #a1a1aa;      /* Zinc 400 */
+}
+
+body {
+    background-color: var(--bg-base);
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .font-serif {
+    font-family: 'Cinzel', serif;
+}
+
+/* Scrollbar Personalizado */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Efectos de Vidrio */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    border-color: var(--border-glass-hover);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.glass-header {
+    background: var(--bg-header);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-glass);
+}
+
+/* Animación del Péndulo */
+.pendulum-container {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.pendulum-pivot {
+    position: absolute;
+    top: 20px;
+    width: 8px;
+    height: 8px;
+    background: var(--text-main);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--text-main);
+    z-index: 10;
+}
+
+.pendulum-arm {
+    position: absolute;
+    top: 24px;
+    width: 2px;
+    height: 140px;
+    background: linear-gradient(to bottom, var(--text-main), rgba(255,255,255,0.2));
+    transform-origin: top center;
+    animation: swing 4s ease-in-out infinite alternate;
+}
+
+.pendulum-weight {
+    position: absolute;
+    bottom: -15px;
+    left: -14px;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #a1a1aa 40%, #27272a 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 15px rgba(255, 255, 255, 0.4),
+        0 10px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Indicadores de Fase en el Péndulo */
+.phase-indicator {
+    position: absolute;
+    bottom: 25px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.15;
+    transition: all 0.5s ease;
+    user-select: none;
+}
+
+.phase-left {
+    left: 15%;
+    color: var(--color-desire);
+    text-shadow: 0 0 8px rgba(244, 63, 94, 0.5);
+}
+
+.phase-right {
+    right: 15%;
+    color: var(--color-tedium);
+    text-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+/* Sincronización de Luz con la Oscilación */
+@keyframes swing {
+    0% {
+        transform: rotate(-32deg);
+    }
+    100% {
+        transform: rotate(32deg);
+    }
+}
+
+/* Animaciones de Listas */
+.item-appear {
+    animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.item-disappear {
+    animation: slideOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+        max-height: 200px;
+        margin-bottom: 0.75rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.92) translateY(-10px);
+        max-height: 0;
+        margin-bottom: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        border-width: 0;
+        overflow: hidden;
+    }
+}
+
+/* Efectos de Hover Premium en Botones */
+.btn-action {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-action:hover {
+    transform: translateY(-1px);
+}
+
+.btn-action:active {
+    transform: translateY(1px);
+}
+
+/* Estilo para los Inputs */
+.custom-input {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+.custom-input:focus {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.25);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05);
+}
+
+/* Modificación de item en edición */
+.editing-card {
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
